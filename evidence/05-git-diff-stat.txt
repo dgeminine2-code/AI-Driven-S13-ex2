@@ -1,0 +1,6 @@
+commit 8119d70
+fix: guard JSON parsing across booking endpoints with 400 response
+
+ server/index.js          | 52 ++++++++++++++++++++++++++++++++++--------------
+ tests/safety.api.test.js | 25 +++++++++++++++++++++++
+ 2 files changed, 62 insertions(+), 15 deletions(-)

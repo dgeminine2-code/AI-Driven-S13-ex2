@@ -1,0 +1,40 @@
+#1 | POST /api/bookings | Đặt lịch (sai dạng JSON)
+  Body gửi   : "{bad"
+  Máy chủ trả: HTTP 400 {"error":"Dữ liệu không hợp lệ"}
+  Còn chạy?  : Có
+
+#2 | POST /api/bookings | Đặt lịch (để trống)
+  Body gửi   : ""
+  Máy chủ trả: HTTP 400 {"error":"Dữ liệu không hợp lệ"}
+  Còn chạy?  : Có
+
+#3 | POST /api/bookings | Đặt lịch (null)
+  Body gửi   : "null"
+  Máy chủ trả: HTTP 400 {"error":"Dữ liệu không hợp lệ"}
+  Còn chạy?  : Có
+
+#4 | POST /api/bookings | Đặt lịch (thiếu trường)
+  Body gửi   : "{}"
+  Máy chủ trả: HTTP 400 {"error":"Thông tin chưa hợp lệ"}
+  Còn chạy?  : Có
+
+#5 | PATCH /api/bookings/1/cancel | Hủy lịch (sai dạng JSON)
+  Body gửi   : "{bad"
+  Máy chủ trả: HTTP 400 {"error":"Dữ liệu không hợp lệ"}
+  Còn chạy?  : Có
+
+#6 | PATCH /api/bookings/1/cancel | Hủy lịch (null)
+  Body gửi   : "null"
+  Máy chủ trả: HTTP 400 {"error":"Dữ liệu không hợp lệ"}
+  Còn chạy?  : Có
+
+#7 | PATCH /api/bookings/1/cancel | Hủy lịch (để trống)
+  Body gửi   : ""
+  Máy chủ trả: HTTP 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+  Còn chạy?  : Có
+
+#8 | PATCH /api/bookings/1/cancel | Hủy lịch (thiếu trường {})
+  Body gửi   : "{}"
+  Máy chủ trả: HTTP 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+  Còn chạy?  : Có
+

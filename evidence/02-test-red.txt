@@ -1,0 +1,274 @@
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: Booking API
+    # Subtest: creates a single booking and reflects it in bookings and room availability
+    ok 1 - creates a single booking and reflects it in bookings and room availability
+      ---
+      duration_ms: 55.0694
+      type: 'test'
+      ...
+    # Subtest: rejects invalid booking payloads with 400
+    ok 2 - rejects invalid booking payloads with 400
+      ---
+      duration_ms: 22.02
+      type: 'test'
+      ...
+    # Subtest: rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+    ok 3 - rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+      ---
+      duration_ms: 29.471
+      type: 'test'
+      ...
+    # Subtest: handles weekly recurring bookings, validation, and partial conflicts
+    ok 4 - handles weekly recurring bookings, validation, and partial conflicts
+      ---
+      duration_ms: 19.293
+      type: 'test'
+      ...
+    # Subtest: cancels a booking by status and frees the slot for re-booking
+    ok 5 - cancels a booking by status and frees the slot for re-booking
+      ---
+      duration_ms: 23.4517
+      type: 'test'
+      ...
+    # Subtest: cancels following occurrences in a weekly series
+    ok 6 - cancels following occurrences in a weekly series
+      ---
+      duration_ms: 19.4504
+      type: 'test'
+      ...
+    # Subtest: returns 404 when cancelling a non-existent booking
+    ok 7 - returns 404 when cancelling a non-existent booking
+      ---
+      duration_ms: 3.8709
+      type: 'test'
+      ...
+    # Subtest: (1) allows cancelling a booking that starts in the future
+    ok 8 - (1) allows cancelling a booking that starts in the future
+      ---
+      duration_ms: 26.0011
+      type: 'test'
+      ...
+    # Subtest: (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+    ok 9 - (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+      ---
+      duration_ms: 48.6637
+      type: 'test'
+      ...
+    # Subtest: (3) cancelling following occurrences only cancels unstarted occurrences
+    ok 10 - (3) cancelling following occurrences only cancels unstarted occurrences
+      ---
+      duration_ms: 32.8542
+      type: 'test'
+      ...
+    # Subtest: returns 404 when rescheduling a non-existent booking
+    ok 11 - returns 404 when rescheduling a non-existent booking
+      ---
+      duration_ms: 5.5408
+      type: 'test'
+      ...
+    # Subtest: rejects invalid time ranges when rescheduling with 400
+    ok 12 - rejects invalid time ranges when rescheduling with 400
+      ---
+      duration_ms: 21.9032
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a cancelled booking with 409 and keeps original times
+    ok 13 - rejects rescheduling a cancelled booking with 409 and keeps original times
+      ---
+      duration_ms: 49.4451
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a past or ongoing booking with 409 and keeps original times
+    ok 14 - rejects rescheduling a past or ongoing booking with 409 and keeps original times
+      ---
+      duration_ms: 52.8973
+      type: 'test'
+      ...
+    1..14
+ok 1 - Booking API
+  ---
+  duration_ms: 675.9903
+  type: 'suite'
+  ...
+# Subtest: date helpers
+    # Subtest: formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+    ok 1 - formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+      ---
+      duration_ms: 1.8442
+      type: 'test'
+      ...
+    # Subtest: formatDateVN handles empty or non-ISO values gracefully
+    ok 2 - formatDateVN handles empty or non-ISO values gracefully
+      ---
+      duration_ms: 0.1583
+      type: 'test'
+      ...
+    # Subtest: addDaysISO adds days across month and year boundaries
+    ok 3 - addDaysISO adds days across month and year boundaries
+      ---
+      duration_ms: 2.0358
+      type: 'test'
+      ...
+    # Subtest: generateWeeklyDates returns weekly ISO dates for the given week count
+    ok 4 - generateWeeklyDates returns weekly ISO dates for the given week count
+      ---
+      duration_ms: 1.3373
+      type: 'test'
+      ...
+    # Subtest: isBookingNotStarted checks future date and same-day start time
+    ok 5 - isBookingNotStarted checks future date and same-day start time
+      ---
+      duration_ms: 0.2279
+      type: 'test'
+      ...
+    # Subtest: isValidTimeRange validates HH:MM format and endTime > startTime
+    ok 6 - isValidTimeRange validates HH:MM format and endTime > startTime
+      ---
+      duration_ms: 0.2109
+      type: 'test'
+      ...
+    # Subtest: reads the current time as Vietnam time on any machine
+    ok 7 - reads the current time as Vietnam time on any machine
+      ---
+      duration_ms: 0.2099
+      type: 'test'
+      ...
+    1..7
+ok 2 - date helpers
+  ---
+  duration_ms: 7.4589
+  type: 'suite'
+  ...
+# Subtest: Booking API safety
+    # Subtest: answers 400 with Vietnamese error and stays alive on malformed, empty, or null JSON across booking routes
+    not ok 1 - answers 400 with Vietnamese error and stays alive on malformed, empty, or null JSON across booking routes
+      ---
+      duration_ms: 33.3927
+      type: 'test'
+      location: 'C:\\Users\\Trong An\\Downloads\\session13\\ex02\\app\\tests\\safety.api.test.js:18:3'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:13510:13
+        async Object.api (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/server-helper.js:31:22)
+        async TestContext.<anonymous> (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/safety.api.test.js:32:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: rejects a title made of spaces only
+    not ok 2 - rejects a title made of spaces only
+      ---
+      duration_ms: 12.4477
+      type: 'test'
+      location: 'C:\\Users\\Trong An\\Downloads\\session13\\ex02\\app\\tests\\safety.api.test.js:43:3'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:13510:13
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Object.api (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/server-helper.js:31:22)
+        async TestContext.<anonymous> (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/safety.api.test.js:44:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: rejects a date that does not exist
+    not ok 3 - rejects a date that does not exist
+      ---
+      duration_ms: 6.1201
+      type: 'test'
+      location: 'C:\\Users\\Trong An\\Downloads\\session13\\ex02\\app\\tests\\safety.api.test.js:47:3'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:13510:13
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Object.api (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/server-helper.js:31:22)
+        async TestContext.<anonymous> (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/safety.api.test.js:48:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: rejects a room that does not exist
+    not ok 4 - rejects a room that does not exist
+      ---
+      duration_ms: 4.8982
+      type: 'test'
+      location: 'C:\\Users\\Trong An\\Downloads\\session13\\ex02\\app\\tests\\safety.api.test.js:51:3'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:13510:13
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Object.api (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/server-helper.js:31:22)
+        async TestContext.<anonymous> (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/safety.api.test.js:52:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: moves a booking to a free time
+    not ok 5 - moves a booking to a free time
+      ---
+      duration_ms: 3.9791
+      type: 'test'
+      location: 'C:\\Users\\Trong An\\Downloads\\session13\\ex02\\app\\tests\\safety.api.test.js:55:3'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:13510:13
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Object.api (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/server-helper.js:31:22)
+        async TestContext.<anonymous> (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/safety.api.test.js:56:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: refuses to move a booking onto another one
+    not ok 6 - refuses to move a booking onto another one
+      ---
+      duration_ms: 4.493
+      type: 'test'
+      location: 'C:\\Users\\Trong An\\Downloads\\session13\\ex02\\app\\tests\\safety.api.test.js:66:3'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:13510:13
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Object.api (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/server-helper.js:31:22)
+        async TestContext.<anonymous> (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/tests/safety.api.test.js:67:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 3 - Booking API safety
+  ---
+  duration_ms: 306.35
+  type: 'suite'
+  location: 'C:\\Users\\Trong An\\Downloads\\session13\\ex02\\app\\tests\\safety.api.test.js:7:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 27
+# suites 3
+# pass 21
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 862.5113

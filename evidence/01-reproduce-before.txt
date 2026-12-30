@@ -1,0 +1,80 @@
+#1 | POST /api/bookings | Đặt lịch (sai dạng JSON)
+  Body gửi   : "{bad"
+  Máy chủ trả: Không trả lời (ECONNRESET)
+  Còn chạy?  : Không (exitCode=1)
+  Stderr     :
+    <anonymous_script>:1
+    {bad
+     ^
+    
+    SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+        at JSON.parse (<anonymous>)
+        at Server.<anonymous> (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/server/index.js:110:23)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+[Restarted server on port 50447 after previous crash]
+#2 | POST /api/bookings | Đặt lịch (để trống)
+  Body gửi   : ""
+  Máy chủ trả: Không trả lời (ECONNRESET)
+  Còn chạy?  : Không (exitCode=1)
+  Stderr     :
+    <anonymous_script>:1
+    
+    
+    SyntaxError: Unexpected end of JSON input
+        at JSON.parse (<anonymous>)
+        at Server.<anonymous> (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/server/index.js:110:23)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    
+
+[Restarted server on port 50453 after previous crash]
+#3 | POST /api/bookings | Đặt lịch (null)
+  Body gửi   : "null"
+  Máy chủ trả: Không trả lời (ECONNRESET)
+  Còn chạy?  : Không (exitCode=1)
+  Stderr     :
+    file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/server/index.js:112
+          roomId,
+          ^
+    
+    TypeError: Cannot destructure property 'roomId' of 'body' as it is null.
+        at Server.<anonymous> (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/server/index.js:112:7)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    
+
+[Restarted server on port 50460 after previous crash]
+#4 | POST /api/bookings | Đặt lịch (thiếu trường)
+  Body gửi   : "{}"
+  Máy chủ trả: HTTP 400 {"error":"Thông tin chưa hợp lệ"}
+  Còn chạy?  : Có
+
+#5 | PATCH /api/bookings/1/cancel | Hủy lịch (sai dạng JSON)
+  Body gửi   : "{bad"
+  Máy chủ trả: Không trả lời (ECONNRESET)
+  Còn chạy?  : Không (exitCode=1)
+  Stderr     :
+    <anonymous_script>:1
+    {bad
+     ^
+    
+    SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+        at JSON.parse (<anonymous>)
+        at Server.<anonymous> (file:///C:/Users/Trong%20An/Downloads/session13/ex02/app/server/index.js:201:27)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+[Restarted server on port 50466 after previous crash]
+#6 | PATCH /api/bookings/1/cancel | Hủy lịch (null)
+  Body gửi   : "null"
+  Máy chủ trả: HTTP 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+  Còn chạy?  : Có
+
+#7 | PATCH /api/bookings/1/cancel | Hủy lịch (để trống)
+  Body gửi   : ""
+  Máy chủ trả: HTTP 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+  Còn chạy?  : Có
+
+#8 | PATCH /api/bookings/1/cancel | Hủy lịch (thiếu trường {})
+  Body gửi   : "{}"
+  Máy chủ trả: HTTP 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+  Còn chạy?  : Có
+
